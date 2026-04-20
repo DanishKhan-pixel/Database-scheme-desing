@@ -1,0 +1,43 @@
+Table Customer {
+  id int [pk, increment]
+  first_name varchar
+  last_name varchar
+  email varchar [unique]
+  created_at timestamp
+}
+
+Table Order {
+  id int [pk, increment]
+  customer_id int
+  status varchar
+  total_amount decimal
+  created_at timestamp
+}
+
+Table OrderItem {
+  id int [pk, increment]
+  order_id int
+  product_id int
+  quantity int
+  price decimal
+}
+
+Table Product {
+  id int [pk, increment]
+  name varchar
+  description text
+  price decimal
+  category_id int
+  created_at timestamp
+}
+
+Table Category {
+  id int [pk, increment]
+  name varchar
+  description text
+}
+
+Ref: Order.customer_id > Customer.id
+Ref: OrderItem.order_id > Order.id
+Ref: OrderItem.product_id > Product.id
+Ref: Product.category_id > Category.id
