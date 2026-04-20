@@ -1,11 +1,7 @@
-## Q1 Schema Explanation
+## How to run the diagram visualization
 
-### 1. "A customer can have multiple orders"
-*   **How it's answered:** By creating a One-to-Many (1:N) relationship between the `Customer` and `Order` tables.
-*   **Implementation:** The `Order` table contains a `customer_id` Foreign Key.
+To open the generated DBML diagram directly in your web browser:
 
-### 2. "each order may contain multiple products"
-*   **How it's answered:** By creating a Many-to-Many (N:M) relationship between `Order` and `Product` tables using the `OrderItem` junction table. 
-
-### 3. "every product belongs to one category"
-*   **How it's answered:** By creating a One-to-Many (1:N) relationship between `Category` and `Product`. The `category_id` is stored on the `Product` table.
+1. Make sure you are in the `Q1_Solution` folder: `cd Q1_Solution`
+2. Run the provided script: `python3 open_dbdiagram.py`
+3. It will instantly open dbdiagram.io in your browser and log the URL to your terminal.
